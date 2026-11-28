@@ -86,6 +86,15 @@ function teamName(index) {
     : `Команда ${index + 1}`;
 }
 
+function playerWord(count) {
+  const lastTwo = count % 100;
+  if (lastTwo >= 11 && lastTwo <= 14) return "игроков";
+  const last = count % 10;
+  if (last === 1) return "игрок";
+  if (last >= 2 && last <= 4) return "игрока";
+  return "игроков";
+}
+
 function switchMode(mode) {
   state.mode = mode;
   $("basicMode").classList.toggle("active", mode === "basic");
@@ -98,8 +107,7 @@ function switchMode(mode) {
 }
 
 function updateStartButton() {
-  const label = state.players === 1 ? "игрок" : state.players < 5 ? "игрока" : "игроков";
-  $("startCount").textContent = `${state.players} ${label}`;
+  $("startCount").textContent = `${state.players} ${playerWord(state.players)}`;
   if (state.mode !== "expert") {
     $("startButton").disabled = false;
     $("allocationHint").textContent = "Сумма игроков в командах должна совпадать с общим числом.";
@@ -224,7 +232,7 @@ function renderResults() {
     card.className = "team-result";
     card.style.setProperty("--team-color", colors[i % colors.length]);
     const emojis = state.teamEmojiSets[i].join(" ");
-    card.innerHTML = `<div class="result-top"><span class="result-number">КОМАНДА ${i + 1}</span><span class="result-emojis">${emojis}</span></div><h3>${escapeHtml(teamName(i))}<span>${players.length} ${players.length < 5 ? "игрока" : "игроков"}</span></h3><p>${players.map(n => `№ ${n}`).join("　·　") || "—"}</p>`;
+    card.innerHTML = `<div class="result-top"><span class="result-number">КОМАНДА ${i + 1}</span><span class="result-emojis">${emojis}</span></div><h3>${escapeHtml(teamName(i))}<span>${players.length} ${playerWord(players.length)}</span></h3><p>${players.map(n => `№ ${n}`).join("　·　") || "—"}</p>`;
     container.append(card);
   }
 }
