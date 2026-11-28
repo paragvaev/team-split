@@ -5,7 +5,7 @@ const state = {
   assignments: [],
   teamNames: [],
   teamSizes: [2, 2],
-  teamEmojiSets: [],
+  playerEmojiSets: [],
 };
 
 const colors = ["#9A64FF", "#35C8B1", "#FF6B8A", "#FFB84D", "#62A8FF", "#D989FF", "#A5D95C", "#FF8664", "#6DD6E7", "#E8D45C", "#7786FF", "#E782C6"];
@@ -127,12 +127,14 @@ function updateStartButton() {
 }
 
 function makeEmojiSets() {
-  const pool = [...emojiPool];
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  state.teamEmojiSets = Array.from({ length: state.teams }, (_, i) => pool.slice(i * 3, i * 3 + 3));
+  state.playerEmojiSets = Array.from({ length: state.players }, () => {
+    const pool = [...emojiPool];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, 3);
+  });
 }
 
 function startDraw() {
@@ -208,13 +210,13 @@ function renderDraw() {
       ? `Игрок ${index + 1}, нажмите для распределения`
       : `Игрок ${index + 1}, ${teamName(team)}, команда ${team + 1}`);
     button.innerHTML = `<span class="player-number">${String(index + 1).padStart(2, "0")}</span>`;
+    const emojis = state.playerEmojiSets[index].map(emoji => `<span>${emoji}</span>`).join("");
     if (team !== null) {
       button.style.setProperty("--team-color", colors[team % colors.length]);
-      const emojis = state.teamEmojiSets[team].map(emoji => `<span>${emoji}</span>`).join("");
       button.innerHTML += `<span class="team-emojis" aria-hidden="true">${emojis}</span><span class="assigned-team-number">${team + 1}</span>`;
       button.disabled = true;
     } else {
-      button.innerHTML += `<span class="team-emojis idle-emojis" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></span><span class="tap-label">Нажмите</span>`;
+      button.innerHTML += `<span class="team-emojis" aria-hidden="true">${emojis}</span>`;
       button.addEventListener("click", () => assignPlayer(index));
     }
     grid.append(button);
@@ -231,8 +233,7 @@ function renderResults() {
     const card = document.createElement("article");
     card.className = "team-result";
     card.style.setProperty("--team-color", colors[i % colors.length]);
-    const emojis = state.teamEmojiSets[i].join(" ");
-    card.innerHTML = `<div class="result-top"><span class="result-number">КОМАНДА ${i + 1}</span><span class="result-emojis">${emojis}</span></div><h3>${escapeHtml(teamName(i))}<span>${players.length} ${playerWord(players.length)}</span></h3><p>${players.map(n => `№ ${n}`).join("　·　") || "—"}</p>`;
+    card.innerHTML = `<div class="result-top"><span class="result-number">КОМАНДА ${i + 1}</span></div><h3>${escapeHtml(teamName(i))}<span>${players.length} ${playerWord(players.length)}</span></h3><p>${players.map(n => `№ ${n}`).join("　·　") || "—"}</p>`;
     container.append(card);
   }
 }
