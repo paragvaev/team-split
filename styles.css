@@ -1,0 +1,83 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #101114;
+  background: #fff;
+  font-synthesis: none;
+  --blue: #2149cb;
+  --card-blue: #084ca9;
+  --muted-blue: #8ea5e9;
+  --line: #dedfe3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; max-width: 900px; margin: 0 auto; }
+.topbar { height: 92px; flex: 0 0 92px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; padding: 0 18px; }
+.topbar h1 { margin: 0; font-size: 28px; letter-spacing: -.7px; font-weight: 750; }
+.icon-button { border: 0; background: transparent; color: var(--blue); display: grid; place-items: center; width: 52px; height: 52px; padding: 8px; }
+.icon-button svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.back-button { position: absolute; left: 20px; }
+.top-actions { position: absolute; right: 18px; display: flex; gap: 12px; }
+.setup-screen { min-height: calc(100vh - 92px); display: flex; flex-direction: column; }
+.mode-switch { align-self: center; display: flex; background: #f0f0f1; border-radius: 18px; padding: 5px; margin: 30px 16px 78px; }
+.mode-option { border: 0; color: #111; background: transparent; border-radius: 14px; padding: 13px 24px; min-width: 126px; font-size: 21px; }
+.mode-option.active { background: #fff; box-shadow: 0 2px 10px #0002; }
+.setup-controls { padding: 0 32px; }
+.counter-row { min-height: 112px; border-bottom: 1px solid #d7d8dc; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.counter-label { display: flex; align-items: center; gap: 20px; font-size: 29px; }
+.mini-icon { width: 34px; height: 24px; position: relative; display: inline-block; }
+.mini-icon i { position: absolute; display: block; width: 13px; height: 13px; top: 0; background: #111; border-radius: 50%; }
+.mini-icon i:first-child { left: 3px; }.mini-icon i:last-child { right: 2px; }
+.mini-icon:after { content: ""; position: absolute; left: 0; bottom: 0; width: 31px; height: 11px; background: #111; border-radius: 12px 12px 4px 4px; }
+.shirt-icon { width: 34px; text-align: center; font-size: 29px; transform: rotate(180deg); }
+.counter { display: flex; align-items: center; gap: 18px; }
+.round-control { border: 3px solid var(--blue); background: white; color: var(--blue); border-radius: 50%; width: 54px; height: 54px; font-size: 38px; line-height: 1; display: grid; place-items: center; padding: 0 0 5px; }
+.round-control:disabled { color: var(--muted-blue); border-color: var(--muted-blue); cursor: default; }
+.counter-value { background: #f2f2f4; width: 82px; height: 76px; display: grid; place-items: center; border-radius: 9px; font-size: 28px; }
+.expert-options { margin: 24px 32px 0; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: #fafbff; }
+.expert-options h2 { margin: 0 0 14px; font-size: 19px; }
+.team-name-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.team-name-fields input { width: 100%; padding: 12px; border: 1px solid #d6d9e2; border-radius: 10px; background: white; }
+.expert-options p { color: #666b77; margin: 12px 0 0; font-size: 14px; }
+.setup-footer { margin-top: auto; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 34px; row-gap: 16px; padding: 32px 20px 28px; }
+.footer-links a { color: var(--blue); font-size: 20px; text-decoration: none; }
+.footer-links a:last-child { flex-basis: 100%; text-align: center; }
+.start-button { display: block; width: calc(100% - 64px); min-height: 86px; margin: 0 auto 24px; border: 0; border-radius: 24px; background: var(--blue); color: white; font-size: 23px; box-shadow: 0 7px 14px #2149cb24; }
+.start-button span { font-size: 30px; margin-right: 10px; }
+.draw-screen { padding: 24px 24px 38px; }
+.draw-summary { font-size: 20px; line-height: 1.45; padding: 2px 8px 16px; }
+.progress-track { height: 5px; border-radius: 5px; background: #e9edf7; margin: 2px 8px 24px; overflow: hidden; }
+.progress-track span { display: block; width: 0; height: 100%; background: var(--blue); transition: width .25s; }
+.player-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
+.player-card { min-height: 144px; border: 0; border-radius: 27px; background: var(--card-blue); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; box-shadow: 0 15px 30px #1449a84a; transition: transform .16s, background .2s; }
+.player-card:active { transform: scale(.97); }
+.player-card svg { width: 40px; height: 40px; fill: currentColor; }
+.player-card.assigned { background: var(--team-color); box-shadow: 0 12px 24px color-mix(in srgb, var(--team-color), transparent 68%); }
+.player-card.assigned .player-name { font-size: 17px; text-align: center; padding: 0 8px; }
+.team-results { display: grid; gap: 12px; }
+.results { margin-top: 32px; }.results h2 { font-size: 22px; margin-bottom: 16px; }
+.team-result { padding: 18px; border-radius: 16px; color: white; background: var(--team-color); }
+.team-result h3 { margin: 0 0 8px; font-size: 19px; }.team-result p { margin: 0; line-height: 1.5; }
+@media (max-width: 520px) {
+  .topbar { height: 100px; flex-basis: 100px; }
+  .topbar h1 { font-size: 26px; }
+  .setup-screen { min-height: calc(100vh - 100px); }
+  .mode-switch { margin: 24px 16px 56px; }
+  .mode-option { min-width: 120px; }
+  .setup-controls { padding: 0 22px; }
+  .counter-row { min-height: 108px; }
+  .counter-label { font-size: 24px; gap: 12px; }
+  .counter { gap: 10px; }
+  .round-control { width: 46px; height: 46px; font-size: 32px; border-width: 2px; }
+  .counter-value { width: 66px; height: 66px; }
+  .start-button { width: calc(100% - 40px); min-height: 78px; font-size: 20px; border-radius: 20px; }
+  .footer-links { column-gap: 22px; padding-bottom: 22px; }
+  .footer-links a { font-size: 16px; }
+  .player-grid { gap: 18px; }
+  .player-card { min-height: 136px; border-radius: 24px; font-size: 19px; }
+  .draw-screen { padding: 20px 16px 32px; }
+}
+@media (max-width: 360px) { .player-grid { gap: 12px; }.player-card { min-height: 120px; }.counter-label { font-size: 21px; } }
