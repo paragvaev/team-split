@@ -36,7 +36,9 @@ button { color: inherit; cursor: pointer; touch-action: manipulation; }
 
 .topbar { height: 78px; flex: 0 0 78px; display: flex; justify-content: center; align-items: center; position: relative; padding: 0 24px; border-bottom: 1px solid var(--line); background: #10101ad9; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 .topbar h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .14em; }
-.brand-mark { position: absolute; left: 22px; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #b58cff66; border-radius: 11px; color: var(--purple-light); font-weight: 800; font-size: 19px; box-shadow: 0 0 24px #9a64ff22, inset 0 0 14px #9a64ff1b; }
+.home-title { padding: 8px; border: 0; border-radius: 9px; color: inherit; background: transparent; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.brand-mark { position: absolute; left: 22px; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid #b58cff66; border-radius: 11px; color: var(--purple-light); background: transparent; font: inherit; font-weight: 800; font-size: 19px; box-shadow: 0 0 24px #9a64ff22, inset 0 0 14px #9a64ff1b; cursor: pointer; }
+.home-title:focus-visible, .brand-mark:focus-visible { outline: 2px solid var(--purple-light); outline-offset: 3px; }
 .icon-button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 15px; background: #ffffff09; color: var(--purple-light); transition: background .2s, transform .18s; }
 .icon-button:active { transform: scale(.93); background: #9a64ff20; }
 .icon-button svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
