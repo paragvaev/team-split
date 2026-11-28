@@ -102,9 +102,6 @@ button { color: inherit; cursor: pointer; touch-action: manipulation; }
 .player-card:active { transform: scale(.965); }
 .player-number { position: absolute; left: 13px; top: 12px; color: #ffffff55; font-size: 10px; font-weight: 800; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
 .team-emojis { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 27px; line-height: 1; filter: drop-shadow(0 3px 8px #0004); }
-.idle-emojis { color: #cbb3ff; font-size: 24px; }
-.idle-emojis span:nth-child(2) { color: #a982f5; font-size: 32px; }
-.tap-label { color: #aaa5b9; font-size: 12px; font-weight: 600; }
 .player-card.assigned { border-color: color-mix(in srgb, var(--team-color), transparent 35%); background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--team-color), transparent 65%), transparent 72%), linear-gradient(145deg, color-mix(in srgb, var(--team-color), #201d2b 78%), #1a1924); box-shadow: 0 8px 26px color-mix(in srgb, var(--team-color), transparent 82%), inset 0 1px #ffffff15; }
 .player-card.assigned .player-number { color: #ffffff88; }
 .assigned-team-number { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid color-mix(in srgb, var(--team-color), white 30%); border-radius: 9px; color: white; background: color-mix(in srgb, var(--team-color), transparent 52%); font-size: 13px; font-weight: 800; }
@@ -114,7 +111,6 @@ button { color: inherit; cursor: pointer; touch-action: manipulation; }
 .team-result { padding: 17px 18px 16px; border: 1px solid color-mix(in srgb, var(--team-color), transparent 65%); border-radius: 19px; background: linear-gradient(125deg, color-mix(in srgb, var(--team-color), transparent 87%), #ffffff05); box-shadow: inset 0 1px #ffffff0b; }
 .result-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .result-number { color: var(--team-color); font-size: 9px; font-weight: 850; letter-spacing: .16em; }
-.result-emojis { font-size: 16px; }
 .team-result h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 10px 0 6px; font-size: 17px; }
 .team-result h3 span { color: var(--muted); font-size: 11px; font-weight: 600; }
 .team-result p { margin: 0; color: #bbb6c9; font-size: 12px; line-height: 1.6; }
@@ -148,8 +144,6 @@ button { color: inherit; cursor: pointer; touch-action: manipulation; }
   .player-grid { gap: 10px; }
   .player-card { min-height: 132px; border-radius: 19px; }
   .team-emojis { gap: 5px; font-size: 23px; }
-  .idle-emojis { font-size: 21px; }
-  .idle-emojis span:nth-child(2) { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
