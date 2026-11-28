@@ -1,80 +1,91 @@
 <!doctype html>
-<html lang="fr">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="Répartissez votre groupe en équipes en quelques secondes." />
-    <title>Team Split</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#10101a" />
+    <meta name="description" content="Честно и быстро делит игроков на команды." />
+    <title>ДЕЛИТЕЛЬ</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <button class="icon-button back-button" id="backButton" aria-label="Retour" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        <div class="brand-mark" aria-hidden="true">Д</div>
+        <h1>ДЕЛИТЕЛЬ</h1>
+        <button class="icon-button restart-button" id="restartButton" aria-label="Начать заново" title="Начать заново" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 9"/></svg>
         </button>
-        <h1>Team Split</h1>
-        <div class="top-actions" id="drawActions" hidden>
-          <button class="icon-button" id="undoButton" aria-label="Annuler le dernier tirage" title="Annuler">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-2"/></svg>
-          </button>
-          <button class="icon-button" id="restartButton" aria-label="Recommencer" title="Recommencer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 9"/></svg>
-          </button>
-        </div>
       </header>
 
       <section id="setupScreen" class="setup-screen">
-        <div class="mode-switch" role="tablist" aria-label="Mode de répartition">
-          <button class="mode-option active" id="basicMode" role="tab" aria-selected="true">Basique</button>
-          <button class="mode-option" id="expertMode" role="tab" aria-selected="false">Expert</button>
+        <div class="intro-block">
+          <span class="eyebrow">СЛУЧАЙНОЕ РАСПРЕДЕЛЕНИЕ</span>
+          <h2>Соберите команды<br /><span>за пару касаний</span></h2>
+          <p>Каждый игрок нажимает на свою карточку — ДЕЛИТЕЛЬ выберет команду.</p>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Режим распределения">
+          <button class="mode-option active" id="basicMode" role="tab" aria-selected="true">Базовый</button>
+          <button class="mode-option" id="expertMode" role="tab" aria-selected="false">Эксперт</button>
         </div>
 
         <div class="setup-controls">
           <div class="counter-row">
-            <div class="counter-label"><span class="mini-icon people-icon" aria-hidden="true"><i></i><i></i></span><span>Joueurs</span></div>
+            <div class="counter-label"><span class="counter-icon people-icon" aria-hidden="true">♧</span><span>Игроки</span></div>
             <div class="counter">
-              <button class="round-control" data-counter="players" data-delta="-1" aria-label="Retirer un joueur">−</button>
+              <button class="round-control" data-counter="players" data-delta="-1" aria-label="Уменьшить количество игроков">−</button>
               <output id="playersValue" class="counter-value">4</output>
-              <button class="round-control" data-counter="players" data-delta="1" aria-label="Ajouter un joueur">+</button>
+              <button class="round-control" data-counter="players" data-delta="1" aria-label="Увеличить количество игроков">+</button>
             </div>
           </div>
           <div class="counter-row">
-            <div class="counter-label"><span class="shirt-icon" aria-hidden="true">♟</span><span>Équipes</span></div>
+            <div class="counter-label"><span class="counter-icon team-icon" aria-hidden="true">◈</span><span>Команды</span></div>
             <div class="counter">
-              <button class="round-control" data-counter="teams" data-delta="-1" aria-label="Retirer une équipe">−</button>
+              <button class="round-control" data-counter="teams" data-delta="-1" aria-label="Уменьшить количество команд">−</button>
               <output id="teamsValue" class="counter-value">2</output>
-              <button class="round-control" data-counter="teams" data-delta="1" aria-label="Ajouter une équipe">+</button>
+              <button class="round-control" data-counter="teams" data-delta="1" aria-label="Увеличить количество команд">+</button>
             </div>
           </div>
         </div>
 
         <section id="expertOptions" class="expert-options" hidden>
-          <h2>Noms des équipes</h2>
+          <div class="expert-heading">
+            <div><span class="eyebrow">ТОЧНЫЕ НАСТРОЙКИ</span><h2>Состав команд</h2></div>
+            <span class="expert-badge">ЭКСПЕРТ</span>
+          </div>
           <div id="teamNameFields" class="team-name-fields"></div>
-          <p>Les joueurs seront répartis de façon équilibrée.</p>
+          <p id="allocationHint" class="allocation-hint">Сумма игроков в командах должна совпадать с общим числом.</p>
         </section>
 
         <footer class="setup-footer">
-          <nav class="footer-links" aria-label="Informations">
-            <a href="#about">À propos</a><a href="#terms">Conditions d'utilisation</a>
-            <a href="#privacy">Politique de confidentialité</a>
-          </nav>
-          <button class="start-button" id="startButton"><span aria-hidden="true">ϟ</span> C'est parti ! (4 Joueurs)</button>
+          <button class="start-button" id="startButton"><span class="start-icon" aria-hidden="true">↗</span><span id="startLabel">Начать распределение</span><span class="start-count" id="startCount">4 игрока</span></button>
         </footer>
       </section>
 
       <section id="drawScreen" class="draw-screen" hidden>
-        <div class="draw-summary" id="drawSummary"></div>
-        <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="draw-heading">
+          <div>
+            <span class="eyebrow">РАСПРЕДЕЛЕНИЕ</span>
+            <h2 id="drawTitle">Ваши команды</h2>
+          </div>
+          <div class="draw-count" id="drawCount">0 / 4</div>
+        </div>
+        <div class="progress-track" aria-label="Прогресс распределения"><span id="progressBar"></span></div>
+        <p class="draw-prompt" id="drawPrompt">Передайте телефон игрокам. Каждый выбирает одну карточку.</p>
         <div class="player-grid" id="playerGrid"></div>
         <section class="results" id="results" hidden>
-          <h2>Les équipes sont prêtes !</h2>
+          <div class="results-title"><span class="eyebrow">ГОТОВЫЙ РЕЗУЛЬТАТ</span><h2>Команды собраны</h2></div>
           <div id="teamResults" class="team-results"></div>
         </section>
       </section>
     </main>
+
+    <div id="assignmentToast" class="assignment-toast" role="status" aria-live="assertive" hidden>
+      <span class="toast-label">ВАША КОМАНДА</span>
+      <strong id="toastNumber">1</strong>
+      <span class="toast-caption">Запомните номер</span>
+    </div>
     <script src="app.js"></script>
   </body>
 </html>
