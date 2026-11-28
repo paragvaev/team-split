@@ -149,6 +149,15 @@ function startDraw() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function returnToSetup() {
+  clearAssignmentToast();
+  $("drawScreen").hidden = true;
+  $("setupScreen").hidden = false;
+  $("restartButton").hidden = true;
+  updateSetup();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function capacityForTeam(index) {
   return state.mode === "expert" ? (state.teamSizes[index] ?? 0) : null;
 }
@@ -254,6 +263,8 @@ document.querySelectorAll("[data-counter]").forEach(button => button.addEventLis
 $("basicMode").addEventListener("click", () => switchMode("basic"));
 $("expertMode").addEventListener("click", () => switchMode("expert"));
 $("startButton").addEventListener("click", startDraw);
+$("homeButton").addEventListener("click", returnToSetup);
+$("homeMarkButton").addEventListener("click", returnToSetup);
 $("restartButton").addEventListener("click", () => {
   state.assignments = Array(state.players).fill(null);
   makeEmojiSets();
