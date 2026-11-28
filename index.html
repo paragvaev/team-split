@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#10101a" />
     <meta name="description" content="Случайно распределяет игроков по командам." />
     <title>ТИМСПЛИТТЕР</title>
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <main class="app-shell">
       <header class="topbar">
-        <div class="brand-mark" aria-hidden="true">Т</div>
-        <h1>ТИМСПЛИТТЕР</h1>
+        <button class="brand-mark" id="homeMarkButton" type="button" aria-label="К настройкам команд" title="К настройкам команд">Т</button>
+        <h1><button class="home-title" id="homeButton" type="button" aria-label="Вернуться к настройкам команд" title="Вернуться к настройкам команд">ТИМСПЛИТТЕР</button></h1>
         <button class="icon-button restart-button" id="restartButton" aria-label="Начать заново" title="Начать заново" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
         </button>
@@ -86,6 +86,6 @@
       <strong id="toastNumber">1</strong>
       <span class="toast-caption">Запомните номер</span>
     </div>
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>
