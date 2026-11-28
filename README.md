@@ -1,12 +1,12 @@
-# Team Split
+# ДЕЛИТЕЛЬ
 
-A small, mobile-first web app for drawing balanced teams. It runs entirely in the browser and needs no account, server, or external dependencies.
+Мобильное веб-приложение для случайного и равномерного распределения игроков по командам. Работает прямо в браузере, не требует аккаунта или сервера.
 
-## Use
+## Как пользоваться
 
-1. Choose the number of players and teams.
-2. In Expert mode, optionally name each team.
-3. Start the draw. Each player taps one card; the app assigns that player to one of the teams with the fewest members.
-4. Undo the latest draw or restart at any time.
+1. Выберите количество игроков и команд.
+2. В экспертном режиме задайте названия команд и точное количество игроков в каждой. Сумма должна совпадать с общим числом игроков.
+3. Нажмите «Начать распределение». Игроки по очереди выбирают карточки и запоминают показанный номер команды.
+4. Кнопка обновления в правом верхнем углу сбрасывает назначения, сохраняя текущую конфигурацию.
 
-The app stores no personal data and uses no backend. To publish it with GitHub Pages, select **Settings → Pages → Deploy from a branch**, then choose `main` and `/(root)`.
+Приложение не отправляет и не сохраняет пользовательские данные на сервере.
